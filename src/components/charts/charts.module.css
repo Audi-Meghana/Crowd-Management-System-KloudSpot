@@ -1,0 +1,122 @@
+.wrap {
+  width: 100%;
+  height: clamp(240px, 32vh, 320px);
+  animation: fadeIn var(--t-slow) var(--ease-out);
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: var(--fs-xs);
+  color: var(--c-text-2);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.swatchDash {
+  width: 14px;
+  height: 0;
+  border-top: 2px dashed var(--c-text-3);
+}
+
+.tooltip {
+  background: rgb(255 255 255 / 0.97);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-md);
+  padding: 8px 12px;
+  font-size: var(--fs-xs);
+  min-width: 140px;
+}
+
+.tooltipTitle {
+  font-weight: 600;
+  color: var(--c-text);
+  margin-bottom: 4px;
+}
+
+.tooltipRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--c-text-2);
+  line-height: 1.8;
+}
+
+.tooltipRow b {
+  margin-left: auto;
+  color: var(--c-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Donut */
+.donutWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  height: 100%;
+  justify-content: center;
+}
+
+.donut {
+  position: relative;
+  width: min(200px, 100%);
+  aspect-ratio: 1;
+}
+
+.donutCenter {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.donutCenter span {
+  font-size: var(--fs-xs);
+  color: var(--c-text-2);
+}
+
+.donutCenter strong {
+  font-size: var(--fs-lg);
+  font-variant-numeric: tabular-nums;
+}
+
+.donutLegend {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  max-width: 220px;
+}
+
+.donutRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-sm);
+  color: var(--c-text-2);
+}
+
+.donutRow b {
+  color: var(--c-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.donutRow small {
+  margin-left: auto;
+  color: var(--c-text-3);
+  font-variant-numeric: tabular-nums;
+}

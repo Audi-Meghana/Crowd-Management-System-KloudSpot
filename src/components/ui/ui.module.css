@@ -1,0 +1,324 @@
+/* ---------- Card ---------- */
+.card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+  padding: clamp(14px, 1.4vw, 20px);
+  transition: box-shadow var(--t-med) var(--ease-out), transform var(--t-med) var(--ease-out);
+  min-width: 0;
+}
+
+.cardHover:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  min-height: 24px;
+}
+
+.cardTitle {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--c-text);
+}
+
+/* ---------- Skeleton ---------- */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #eaeff0;
+  border-radius: var(--r-sm);
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.65), transparent);
+  animation: shimmer 1.3s infinite;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: var(--r-sm);
+  font-weight: 500;
+  font-size: var(--fs-md);
+  transition: background var(--t-fast), box-shadow var(--t-fast), transform var(--t-fast), opacity var(--t-fast);
+  white-space: nowrap;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.primary {
+  background: var(--c-primary-600);
+  color: #fff;
+  box-shadow: 0 1px 2px rgb(15 70 66 / 0.2);
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--c-primary-700);
+  box-shadow: 0 4px 14px -4px rgb(15 70 66 / 0.5);
+}
+
+.ghost {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-strong);
+  color: var(--c-text-2);
+}
+
+.ghost:hover:not(:disabled) {
+  background: var(--c-surface-2);
+  border-color: var(--c-primary-300);
+  color: var(--c-primary-700);
+}
+
+.sm {
+  height: 32px;
+  padding: 0 12px;
+  font-size: var(--fs-sm);
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 0.7s linear infinite;
+}
+
+/* ---------- Badge ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #fff;
+  text-transform: capitalize;
+}
+
+.high { background: var(--c-danger); }
+.medium { background: var(--c-warning); }
+.low { background: var(--c-success); }
+.neutral { background: var(--c-text-3); }
+
+/* ---------- Error / Empty ---------- */
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: 24px 16px;
+  color: var(--c-text-2);
+  animation: fadeIn var(--t-med) var(--ease-out);
+  height: 100%;
+}
+
+.stateIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--c-danger-bg);
+  color: var(--c-danger);
+}
+
+.stateIconMuted {
+  background: var(--c-primary-50);
+  color: var(--c-primary-500);
+}
+
+.stateTitle {
+  font-weight: 600;
+  color: var(--c-text);
+  font-size: var(--fs-md);
+}
+
+.stateMsg {
+  font-size: var(--fs-sm);
+  max-width: 340px;
+}
+
+/* ---------- Select (custom dropdown) ---------- */
+.selectWrap {
+  position: relative;
+  min-width: 0;
+}
+
+.selectBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 10px 0 12px;
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--r-sm);
+  background: var(--c-surface);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--c-text);
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+  max-width: 100%;
+}
+
+.selectBtn:hover,
+.selectBtnOpen {
+  border-color: var(--c-primary-400);
+  box-shadow: 0 0 0 3px var(--c-primary-50);
+}
+
+.selectLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chev {
+  transition: transform var(--t-med) var(--ease-out);
+  color: var(--c-text-3);
+  flex: none;
+}
+
+.selectBtnOpen .chev {
+  transform: rotate(180deg);
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  min-width: 100%;
+  width: max-content;
+  max-width: min(340px, 90vw);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-lg);
+  padding: 6px;
+  z-index: 50;
+  transform-origin: top;
+  animation: menuIn var(--t-med) var(--ease-out);
+  list-style: none;
+  margin: 0;
+}
+
+.menuRight {
+  right: 0;
+}
+
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.option {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-sm);
+  transition: background var(--t-fast);
+}
+
+.option:hover,
+.optionActive {
+  background: var(--c-primary-50);
+}
+
+.optionSelected {
+  color: var(--c-primary-700);
+  font-weight: 600;
+}
+
+.optionHint {
+  font-size: var(--fs-xs);
+  color: var(--c-text-3);
+  font-weight: 400;
+}
+
+/* ---------- Pagination ---------- */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.pageBtn {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-sm);
+  color: var(--c-text-2);
+  position: relative;
+  transition: background var(--t-fast), color var(--t-fast);
+  font-variant-numeric: tabular-nums;
+}
+
+.pageBtn:hover:not(:disabled) {
+  background: var(--c-primary-50);
+  color: var(--c-primary-700);
+}
+
+.pageBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pageActive {
+  color: var(--c-primary-700);
+  font-weight: 600;
+}
+
+.pageActive::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--c-primary-500);
+}
+
+.ellipsis {
+  min-width: 28px;
+  text-align: center;
+  color: var(--c-text-3);
+}
